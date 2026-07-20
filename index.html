@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMeasure Pro - เครื่องมือแปลงหน่วยวัดความยาวระดับมืออาชีพ</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+    <!-- Background Blueprint Grid Pattern -->
+    <div class="bg-blueprint-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>BuildMeasure <span class="badge">PRO</span></h1>
+                    <p class="tagline">ระบบคำนวณและแปลงหน่วยวัดความยาวสำหรับวิศวกรและสถาปนิก</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Quick Preset Pills -->
+                <div class="quick-presets">
+                    <button class="preset-btn active" data-from="m" data-to="ft"><i class="fa-solid fa-bolt"></i> m &rarr; ft</button>
+                    <button class="preset-btn" data-from="cm" data-to="in"><i class="fa-solid fa-bolt"></i> cm &rarr; in</button>
+                    <button class="preset-btn" data-from="mm" data-to="in"><i class="fa-solid fa-bolt"></i> mm &rarr; in</button>
+                    <button class="preset-btn" data-from="km" data-to="mi"><i class="fa-solid fa-bolt"></i> km &rarr; mi</button>
+                </div>
+
+                <!-- Theme Toggle Button -->
+                <button id="themeToggle" class="theme-toggle-btn" title="เปลี่ยนธีม (Dark/Light)">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <section class="converter-card glass-panel">
+            <div class="card-header">
+                <div class="title-wrap">
+                    <i class="fa-solid fa-compass-drafting title-icon"></i>
+                    <h2>เครื่องมือแปลงหน่วยวัด (Length Converter)</h2>
+                </div>
+                <div class="precision-control">
+                    <label for="precisionSelect"><i class="fa-solid fa-sliders"></i> ทศนิยม:</label>
+                    <select id="precisionSelect">
+                        <option value="2">2 ตำแหน่ง</option>
+                        <option value="4" selected>4 ตำแหน่ง</option>
+                        <option value="6">6 ตำแหน่ง</option>
+                        <option value="8">8 ตำแหน่ง</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Converter Form Grid -->
+            <div class="converter-grid">
+                
+                <!-- Input Box (From) -->
+                <div class="unit-box input-box" id="fromBox">
+                    <div class="box-top">
+                        <label for="inputValue"><i class="fa-solid fa-arrow-down-1-9"></i> ค่าเริ่มต้น</label>
+                        <button class="clear-btn" id="clearBtn" title="ล้างค่า"><i class="fa-solid fa-xmark"></i> ล้าง</button>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <input type="number" id="inputValue" value="1" placeholder="0.00" step="any" autocomplete="off">
+                        <span class="unit-tag" id="fromUnitSymbol">m</span>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <label for="fromUnit"><i class="fa-solid fa-list-ul"></i> เลือกหน่วยต้นทาง</label>
+                        <select id="fromUnit">
+                            <optgroup label="📐 ระบบเมตริก (Metric)">
+                                <option value="mm">มิลลิเมตร (Millimeter - mm)</option>
+                                <option value="cm">เซนติเมตร (Centimeter - cm)</option>
+                                <option value="m" selected>เมตร (Meter - m)</option>
+                                <option value="km">กิโลเมตร (Kilometer - km)</option>
+                            </optgroup>
+                            <optgroup label="📏 ระบบอังกฤษ (Imperial)">
+                                <option value="in">นิ้ว (Inch - in)</option>
+                                <option value="ft">ฟุต (Foot - ft)</option>
+                                <option value="yd">หลา (Yard - yd)</option>
+                                <option value="mi">ไมล์ (Mile - mi)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Swap Action Button -->
+                <div class="swap-action-wrap">
+                    <button id="swapBtn" class="swap-btn" title="สลับหน่วย (Swap Units)">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+
+                <!-- Output Box (To) -->
+                <div class="unit-box output-box" id="toBox">
+                    <div class="box-top">
+                        <label for="outputValue"><i class="fa-solid fa-square-check"></i> ผลลัพธ์</label>
+                        <button class="copy-btn" id="copyBtn" title="คัดลอกผลลัพธ์">
+                            <i class="fa-regular fa-copy"></i> <span id="copyText">คัดลอก</span>
+                        </button>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <input type="text" id="outputValue" readonly placeholder="0.00">
+                        <span class="unit-tag highlight" id="toUnitSymbol">ft</span>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <label for="toUnit"><i class="fa-solid fa-list-ul"></i> เลือกหน่วยปลายทาง</label>
+                        <select id="toUnit">
+                            <optgroup label="📐 ระบบเมตริก (Metric)">
+                                <option value="mm">มิลลิเมตร (Millimeter - mm)</option>
+                                <option value="cm">เซนติเมตร (Centimeter - cm)</option>
+                                <option value="m">เมตร (Meter - m)</option>
+                                <option value="km">กิโลเมตร (Kilometer - km)</option>
+                            </optgroup>
+                            <optgroup label="📏 ระบบอังกฤษ (Imperial)">
+                                <option value="in">นิ้ว (Inch - in)</option>
+                                <option value="ft" selected>ฟุต (Foot - ft)</option>
+                                <option value="yd">หลา (Yard - yd)</option>
+                                <option value="mi">ไมล์ (Mile - mi)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Visual Ruler Section -->
+            <div class="visual-ruler-section">
+                <div class="ruler-header">
+                    <span><i class="fa-solid fa-ruler"></i> สเกลเปรียบเทียบเชิงทัศนภาพ (Visual Scale Ratio)</span>
+                    <span id="visualRatioText" class="ratio-badge">1 m = 3.2808 ft</span>
+                </div>
+                <div class="ruler-bar-container">
+                    <div class="ruler-bar from-bar" id="fromBar" style="width: 100%;">
+                        <span id="fromBarLabel">1 m</span>
+                    </div>
+                    <div class="ruler-bar to-bar" id="toBar" style="width: 80%;">
+                        <span id="toBarLabel">3.2808 ft</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formula & Architectural Notes -->
+            <div class="info-row">
+                <div class="info-card formula-card">
+                    <div class="info-title"><i class="fa-solid fa-calculator"></i> สูตรคำนวณและอัตราส่วน</div>
+                    <p id="formulaDetail">1 Meter (m) = 3.28084 Foot (ft)</p>
+                </div>
+                
+                <div class="info-card architectural-note">
+                    <div class="info-title"><i class="fa-solid fa-lightbulb"></i> ข้อแนะนำงานก่อสร้าง</div>
+                    <p id="archTip">1 เมตร มีค่าประมาณ 3.28 ฟุต หรือ 39.37 นิ้ว นิยมใช้คำนวณระยะผังอาคารและระยะถอยร่น</p>
+                </div>
+            </div>
+
+            <!-- Conversion History Log -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> ประวัติการแปลงค่าล่าสุด (History Log)</h3>
+                    <button id="clearHistoryBtn" class="text-danger-btn"><i class="fa-solid fa-trash-can"></i> ล้างประวัติ</button>
+                </div>
+                <ul id="historyList" class="history-list">
+                    <li class="empty-history">ยังไม่มีประวัติการคำนวณ</li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <i class="fa-solid fa-building-user"></i>
+                <span>BuildMeasure Pro | Architectural & Engineering Tools</span>
+            </div>
+            <p class="copyright">&copy; 2026 BuildMeasure Studio. Developed for Architects, Engineers, and Contractors.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">คัดลอกผลลัพธ์เรียบร้อยแล้ว!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
